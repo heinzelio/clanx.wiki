@@ -1,0 +1,103 @@
+Checklist for publishing a new version of the ClanxHölferDB
+===========================================================
+
+Commit it, push it & merge it
+-----------------------------
+
+- [ ] Commit all changes to the dev branch
+- [ ] Change file [/app/Resources/views/info/index.html.twig][16f2ce6c] and commit.
+- [ ] Push everything to branch dev. Pull feature branches if necessary.
+- [ ] [Create pull request][4c8ee791] to main branch & name it "Deploy version 1.3.4 for [beta testing] | [release]"
+- [ ] Hit "Merge", then hit "Confirm".
+
+Test it
+-------
+- [ ] In putty, connect to clanx.ch
+- [ ] Copy this line, paste it with a right mouse click and execute.
+- [ ] `php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
+- [ ] Do not wait for the following message. Just continue with this list :)
+- [ ] `Cache for the "prod" environment (debug=false) was successfully cleared.`
+- [ ] In PowerShell, cd to the folder clanx.publish "cd ..\clanx.publish"
+- [ ] git pull (make sure you are pulling the master branch)
+- [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
+- [ ] On server side navigate to **helfertest.clanx.ch**
+- [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
+- [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
+- [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
+- [ ] If you want to work with the existing test data:
+  - [ ] **Make sure you are actually on db clanxch_helfertest** (the test DB)
+  - [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
+  - [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
+- [ ] If you want to test with productive data you can overwrite the test db
+  - [ ] **SINCE YOU ARE FIDDELING AROUND WITH PRODUCTIVE DATA, THERE IS NO PLACE TO FOOL AROUND! MAKE BACKUPS FIRST!!**
+  - [ ] **go to db clanxch_helfertest** (the test DB)
+  - [ ] Go to export. make a backup and copy it to "\clanx.git\sql\backups". add date in format yyyy-mm-dd in front of the filename.
+  - [ ] **go to db clanxch_helfer** (the prod DB)
+  - [ ] Go to export. make a backup and copy it to "\clanx.git\sql\backups". add date in format yyyy-mm-dd in front of the filename.
+  - [ ] **go to db clanxch_helfertest** (the test DB)
+  - [ ] In "structure" drop all tables with disabled constraint checks.
+  - [ ] **go to db clanxch_helfer** (the prod DB)
+  - [ ] Go to operations / "copy database to"; ENTER TARGET DB NAME **clanxch_helfertest**'; select "Structure and data", uncheck all checkboxes.
+  - [ ] Run all needed upgrades [from here][1cc1fc67]
+  - [ ] login, go to [users table][7df83d8a] and run the "Randomize data" function.
+- [ ] Browse to [helfertest.clanx.ch][be544b1e] and check the version.
+- [ ] Execute all acceptance tests.
+
+Publish it
+----------
+
+- [ ] Make sure you fixed all the bugs.
+- [ ] Go to [github to draft a new release][37a7ecc5]
+- [ ] Tag it "vx.y.z"
+- [ ] Name it "Version x.y.z"
+- [ ] Give a short description of new features and important bug fixes. (Make it good. This will be the 'Release notes'.)
+
+Stage it
+--------
+- [ ] **CONTINUE WITH PROPER DESCRIPTION**
+- [ ] Have a backup of the last version known as stable ready.
+- [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
+- [ ] Wait
+- [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
+- [ ] Wait
+- [ ] In putty, connect to clanx.ch
+- [ ] Copy this line, paste it with a right mouse click and execute.
+- [ ] `php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
+- [ ] Do not wait for the confirmation message. Just continue with this list :)
+- [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
+- [ ] On server side navigate to **login.clanx.ch**
+- [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
+- [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
+- [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][c1a0cfd6]
+- [ ] **Make sure you are actually on db clanxch_helfer**
+- [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
+- [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
+- [ ] Browse to [helfertest.clanx.ch][485f58b5] and check the version.
+- [ ] Execute some acceptance tests.
+
+
+GO LIVE it
+----------
+- [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `login.clanx.ch`
+- [ ] Wait
+- [ ] change path of document root of the page "staging.login.clanx.ch"
+- [ ] Wait
+- [ ] Send EMail to Administrators, inform them about the fucking awesome job you did.
+
+Some images for unconfusement (Staging)
+-------------------------------
+![Bild](../img/Staging%20Structure.png)
+
+  [c1a0cfd6]: https://admin.hostpoint.ch/customer/Database/Mysql/DbOverview?_action_pma&db_name=clanxch_helfer "Hostpoint PhpMyAdmin ProdDB"
+  [485f58b5]: https://staging.login.clanx.ch/web/app.php/info/ "Staging Version Page"
+  [74eab984]: https://admin.hostpoint.ch/customer/Index "Hostpoint Admin"
+  [05480e92]: https://admin.hostpoint.ch/customer/Domains/Overview?_action_change_hosting&uid=166549 "Hosting Clanx"
+  [23d10e3d]: https://admin.hostpoint.ch/customer/Database/Mysql/DbOverview?_action_pma&db_name=clanxch_helfertest "PhpMyAdmin On Hostpoint"
+  [5c03fed4]: https://github.com/chriglburri/clanx/tree/dev/sql "SQL Folder"
+  [be544b1e]: https://helfertest.clanx.ch/web/app.php/info/ "Helfertest Info"
+  [37a7ecc5]: https://github.com/chriglburri/clanx/releases/new "Draft New Release"
+  [4c8ee791]: https://github.com/chriglburri/clanx/compare/master...dev?expand=1 "Create Pull Request"
+  [16f2ce6c]: https://github.com/chriglburri/clanx/blob/dev/app/Resources/views/info/index.html.twig "Info View"
+  [7167c739]: https://github.com/chriglburri/clanx/releases/new "Create New Release"
+  [1cc1fc67]: https://github.com/chriglburri/clanx/tree/dev/sql "sql scripts on Github"
+  [7df83d8a]: https://helfertest.clanx.ch/web/app.php/user/ "Users table on helfertest"
