@@ -86,7 +86,7 @@ GO LIVE it
 
 Some images for unconfusement (Staging)
 -------------------------------
-![Bild](../img/Staging%20Structure.png)
+![Bild](./img/Staging%20Structure.png)
 
   [c1a0cfd6]: https://admin.hostpoint.ch/customer/Database/Mysql/DbOverview?_action_pma&db_name=clanxch_helfer "Hostpoint PhpMyAdmin ProdDB"
   [485f58b5]: https://staging.login.clanx.ch/web/app.php/info/ "Staging Version Page"
