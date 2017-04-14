@@ -65,7 +65,7 @@ Stage it
 - [ ] `php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Do not wait for the confirmation message. Just continue with this list :)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
-- [ ] On server side navigate to **login.clanx.ch**
+- [ ] On server side navigate to `/www/login.clanx.ch`
 - [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
 - [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][c1a0cfd6]
