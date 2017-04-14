@@ -18,7 +18,7 @@ Test it
 - [ ] Do not wait for the following message. Just continue with this list :)
 - [ ] `Cache for the "prod" environment (debug=false) was successfully cleared.`
 - [ ] In PowerShell, cd to the folder clanx.publish `"cd ..\clanx.publish"`
-- [ ] git pull (make sure you are pulling the master branch)
+- [ ] `git pull` (make sure you are pulling the master branch)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to **helfertest.clanx.ch**
 - [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
