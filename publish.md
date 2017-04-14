@@ -55,7 +55,7 @@ Publish it
 Stage it
 --------
 - [ ] **CONTINUE WITH PROPER DESCRIPTION**
-- [ ] Have a backup of the last version known as stable ready.
+- [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE**
 - [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
