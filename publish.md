@@ -23,7 +23,7 @@ Test it
 - [ ] On server side navigate to `/www/helfertest.clanx.ch`
 - [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
-- [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
+- [ ] [Login at Hostpoint][74eab984] (with email address), switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
 - [ ] If you want to work with the existing test data:
   - [ ] **Make sure you are actually on db clanxch_helfertest** (the test DB)
   - [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
