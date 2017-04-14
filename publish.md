@@ -17,7 +17,7 @@ Test it
 - [ ] `php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Do not wait for the following message. Just continue with this list :)
 - [ ] `Cache for the "prod" environment (debug=false) was successfully cleared.`
-- [ ] In PowerShell, cd to the folder clanx.publish "cd ..\clanx.publish"
+- [ ] In PowerShell, cd to the folder clanx.publish `"cd ..\clanx.publish"`
 - [ ] git pull (make sure you are pulling the master branch)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to **helfertest.clanx.ch**
