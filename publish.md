@@ -56,7 +56,7 @@ Stage it
 --------
 - [ ] **CONTINUE WITH PROPER DESCRIPTION**
 - [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders app, sql, src and web.
-- [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
+- [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
