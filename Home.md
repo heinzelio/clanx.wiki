@@ -1,4 +1,6 @@
-Welcome to the clanx wiki!
+[//]: # (Always keep this in sync with "_SIDEBAR")
+
+
 # Checklists:
 * [Publishing a new version](https://github.com/chriglburri/clanx/wiki/publish)
 
