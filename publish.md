@@ -78,7 +78,7 @@ Stage it
 
 GO LIVE it
 ----------
-- [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `login.clanx.ch`
+- [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch"
 - [ ] Wait
