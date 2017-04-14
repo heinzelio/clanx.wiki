@@ -20,7 +20,7 @@ Test it
 - [ ] In PowerShell, cd to the folder clanx.publish `"cd ..\clanx.publish"`
 - [ ] `git pull` (make sure you are pulling the master branch)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
-- [ ] On server side navigate to **helfertest.clanx.ch**
+- [ ] On server side navigate to `/www/helfertest.clanx.ch`
 - [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
 - [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
