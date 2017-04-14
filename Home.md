@@ -3,4 +3,4 @@ Welcome to the clanx wiki!
 * [Publishing a new version](https://github.com/chriglburri/clanx/wiki/publish)
 
 # Tec Doc
-* Database
+* [Database](https://github.com/chriglburri/clanx/wiki/Database-model)
