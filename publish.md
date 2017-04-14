@@ -72,7 +72,7 @@ Stage it
 - [ ] **Make sure you are actually on db clanxch_helfer**
 - [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
 - [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
-- [ ] Browse to [helfertest.clanx.ch][485f58b5] and check the version.
+- [ ] Browse to [staging.login.clanx.ch][485f58b5] and check the version.
 - [ ] Execute some acceptance tests.
 
 
