@@ -17,13 +17,13 @@ Test it
 - [ ] `php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Do not wait for the following message. Just continue with this list :)
 - [ ] `Cache for the "prod" environment (debug=false) was successfully cleared.`
-- [ ] In PowerShell, cd to the folder clanx.publish "cd ..\clanx.publish"
-- [ ] git pull (make sure you are pulling the master branch)
+- [ ] In PowerShell, cd to the folder clanx.publish `"cd ..\clanx.publish"`
+- [ ] `git pull` (make sure you are pulling the master branch)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
-- [ ] On server side navigate to **helfertest.clanx.ch**
+- [ ] On server side navigate to `/www/helfertest.clanx.ch`
 - [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
-- [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
+- [ ] [Login at Hostpoint][74eab984] (with email address), switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
 - [ ] If you want to work with the existing test data:
   - [ ] **Make sure you are actually on db clanxch_helfertest** (the test DB)
   - [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
@@ -55,8 +55,8 @@ Publish it
 Stage it
 --------
 - [ ] **CONTINUE WITH PROPER DESCRIPTION**
-- [ ] Have a backup of the last version known as stable ready.
-- [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
+- [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders app, sql, src and web.
+- [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
@@ -65,20 +65,20 @@ Stage it
 - [ ] `php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Do not wait for the confirmation message. Just continue with this list :)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
-- [ ] On server side navigate to **login.clanx.ch**
+- [ ] On server side navigate to `/www/login.clanx.ch`
 - [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
 - [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][c1a0cfd6]
 - [ ] **Make sure you are actually on db clanxch_helfer**
 - [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
 - [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
-- [ ] Browse to [helfertest.clanx.ch][485f58b5] and check the version.
+- [ ] Browse to [staging.login.clanx.ch][485f58b5] and check the version.
 - [ ] Execute some acceptance tests.
 
 
 GO LIVE it
 ----------
-- [ ] On [Hostpoint][05480e92] webpage, change path of document root on the page "login.clanx.ch" to `login.clanx.ch`
+- [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch"
 - [ ] Wait

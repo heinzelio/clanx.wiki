@@ -6,4 +6,4 @@ This has to do with control flow in case of server side validation. We had this 
 
 After the submit button was hit, the partial action was directly called for form handling. **There was no possibility to re-render the event/show to visually show that the form was invalid!**
 
-![Bild](../img/EnrollFormValidationProblem.png)
+![Bild](../wiki/img/EnrollFormValidationProblem.png)
