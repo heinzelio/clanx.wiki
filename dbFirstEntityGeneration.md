@@ -1,20 +1,11 @@
 How to generate entity classes from tables in the database
 ==========================================================
 
+Use the following command to generate the entity class.
+    $ php bin/console doctrine:generate:entity
 
-taken from the [symfony documentation](http://symfony.com/doc/current/doctrine/reverse_engineering.html)
+The entity name is `AppBundle:MyTableName`
 
-Step 1
-------
-Create mapping information
+Have the list of columns at hand. You must enter them manually.
 
-    $ php bin/console doctrine:mapping:import --force AppBundle xml
-
-This creates files into ./src/AppBundle/Resources/config/doctrine/
-
-Step 2
-------
-Generate entity classes with annotation mappings
-
-    $ php bin/console doctrine:mapping:convert annotation ./src
-    $ php bin/console doctrine:generate:entities AppBundle
+taken from the [symfony documentation](http://symfony.com/doc/current/doctrine.html#generating-getters-and-setters)
