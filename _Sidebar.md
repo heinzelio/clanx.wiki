@@ -9,3 +9,6 @@
 * [Naming convetions](https://github.com/chriglburri/clanx/wiki/naming)
 * [Entity class generation](https://github.com/chriglburri/clanx/wiki/dbFirstEntityGeneration)
 * [Forms and Views](https://github.com/chriglburri/clanx/wiki/forms)
+
+# Git
+* [Commit comments](https://github.com/chriglburri/clanx/wiki/commitComments)

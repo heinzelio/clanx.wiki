@@ -8,6 +8,7 @@ Commit it, push it & merge it
 - [ ] Change file [/app/Resources/views/info/index.html.twig][16f2ce6c] and commit.
 - [ ] Push everything to branch dev. Pull feature branches if necessary.
 - [ ] [Create pull request][4c8ee791] to main branch & name it "Deploy version 1.3.4 for [beta testing] | [release]"
+- [ ] Go over the commit comments and put all to the description that you want to mention in the release notes.
 - [ ] Hit "Merge", then hit "Confirm".
 
 Test it

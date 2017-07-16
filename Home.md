@@ -1,4 +1,4 @@
-[//]: # (Always keep this in sync with "_SIDEBAR")
+[//]: # (Always keep this in sync with "SIDEBAR")
 
 
 # Checklists:
@@ -10,3 +10,6 @@
 # Programming
 * [Naming convetions](https://github.com/chriglburri/clanx/wiki/naming)
 * [Entity class generation](https://github.com/chriglburri/clanx/wiki/dbFirstEntityGeneration)
+
+# Git
+* [Commit comments](https://github.com/chriglburri/clanx/wiki/commitComments)
