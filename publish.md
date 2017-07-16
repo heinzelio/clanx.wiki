@@ -13,11 +13,6 @@ Commit it, push it & merge it
 
 Test it
 -------
-- [ ] In putty, connect to clanx.ch
-- [ ] Copy this line, paste it with a right mouse click and execute.
-- [ ] `php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
-- [ ] Do not wait for the following message. Just continue with this list :)
-- [ ] `Cache for the "prod" environment (debug=false) was successfully cleared.`
 - [ ] In PowerShell, cd to the folder clanx.publish `"cd ..\clanx.publish"`
 - [ ] `git pull` (make sure you are pulling the master branch)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
@@ -41,6 +36,11 @@ Test it
   - [ ] Go to operations / "copy database to"; ENTER TARGET DB NAME **clanxch_helfertest**'; select "Structure and data", uncheck all checkboxes.
   - [ ] Run all needed upgrades [from here][1cc1fc67]
   - [ ] login, go to [users table][7df83d8a] and run the "Randomize data" function.
+
+- [ ] In putty, connect to clanx.ch
+- [ ] Copy this line, paste it with a right mouse click and execute.
+- [ ] `php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
+- [ ] Wait for the following message: `Cache for the "prod" environment (debug=false) was successfully cleared.`
 - [ ] Browse to [helfertest.clanx.ch][be544b1e] and check the version.
 - [ ] Execute all acceptance tests.
 
