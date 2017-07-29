@@ -17,7 +17,7 @@ Test it
 - [ ] `git pull` (make sure you are pulling the master branch)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to `/www/helfertest.clanx.ch`
-- [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
+- [ ] Upload folders **app**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
 - [ ] [Login at Hostpoint][74eab984] (with email address), switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][23d10e3d]
 - [ ] If you want to work with the existing test data:
@@ -66,7 +66,7 @@ Bugfixes:
 Stage it
 --------
 - [ ] **CONTINUE WITH PROPER DESCRIPTION**
-- [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders app, sql, src and web.
+- [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders **app**, **src** and **web**.
 - [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
@@ -77,7 +77,7 @@ Stage it
 - [ ] Do not wait for the confirmation message. Just continue with this list :)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to `/www/login.clanx.ch`
-- [ ] Upload folders **app**, **sql**, **src** and **web**. ('overwrite', 'Apply to current queue only')
+- [ ] Upload folders **app**, **src** and **web**. ('overwrite', 'Apply to current queue only')
 - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
 - [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][c1a0cfd6]
 - [ ] **Make sure you are actually on db clanxch_helfer**
