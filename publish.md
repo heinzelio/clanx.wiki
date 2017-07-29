@@ -38,7 +38,8 @@ Test it
   - [ ] **go to db clanxch_helfertest** (the test DB)
   - [ ] In "structure" drop all tables with disabled constraint checks.
   - [ ] **go to db clanxch_helfer** (the prod DB)
-  - [ ] Go to operations / "copy database to"; ENTER TARGET DB NAME **clanxch_helfertest**'; select "Structure and data", uncheck all checkboxes.
+  - [ ] Go to operations / "copy database to"; ENTER TARGET DB NAME **clanxch_helfertest**'; select "Structure and data", uncheck all checkboxes. Hit "GO"
+  - [ ] **go to db clanxch_helfertest** (the test DB)
   - [ ] Run all needed upgrades [from here][1cc1fc67]
   - [ ] login, go to [users table][7df83d8a] and run the "Randomize data" function.
 - [ ] Browse to [helfertest.clanx.ch][be544b1e] and check the version.
