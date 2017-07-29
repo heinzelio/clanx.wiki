@@ -67,10 +67,15 @@ Stage it
 --------
 - [ ] **CONTINUE WITH PROPER DESCRIPTION**
 - [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders **app**, **src** and **web**.
+
+````
+Do not do this. I suspect this is the cause of the ssl problems.
 - [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
+- [ ]
+````
 - [ ] In putty, connect to clanx.ch
 - [ ] Copy this line, paste it with a right mouse click and execute.
 - [ ] `php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
@@ -89,10 +94,16 @@ Stage it
 
 GO LIVE it
 ----------
+
+````
+Do not do this. I suspect this is the cause of the ssl problems.
+
 - [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch"
 - [ ] Wait
+````
+
 - [ ] Send EMail to Administrators, inform them about the fucking awesome job you did.
 
 Some images for unconfusement (Staging)
