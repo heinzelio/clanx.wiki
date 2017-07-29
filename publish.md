@@ -50,9 +50,18 @@ Publish it
 
 - [ ] Make sure you fixed all the bugs.
 - [ ] Go to [github to draft a new release][37a7ecc5]
-- [ ] Tag it "vx.y.z"
-- [ ] Name it "Version x.y.z"
-- [ ] Give a short description of new features and important bug fixes. (Make it good. This will be the 'Release notes'.)
+- [ ] Tag it "v0.0.0"
+- [ ] Name it "Version 0.0.0"
+- [ ] Give a short description of new features and important bug fixes. Copy the description from the pull request. It should look like this:
+
+````
+Features:
+----------
+* Bla
+
+Bugfixes:
+---------
+* Bla````
 
 Stage it
 --------
