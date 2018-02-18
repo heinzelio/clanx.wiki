@@ -61,7 +61,8 @@ Features:
 
 Bugfixes:
 ---------
-* Bla````
+* Bla
+````
 
 Stage it
 --------
@@ -69,25 +70,32 @@ Stage it
 - [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders **app**, **src** and **web**.
 
 ````
-Do not do this. I suspect this is the cause of the ssl problems.
+Do not do this.
+I suspect this is the cause of the ssl problems.
 - [ ] On [Hostpoint](https://admin.hostpoint.ch/customer/Websites/Overview) webpage, change path of document root on the page "login.clanx.ch" to `temp.login.clanx.ch`
 - [ ] Wait
 - [ ] change path of document root of the page "staging.login.clanx.ch" to `login.clanx.ch`
 - [ ] Wait
 - [ ]
 ````
+
 - [ ] In putty, connect to clanx.ch
 - [ ] Copy this line, paste it with a right mouse click and execute.
 - [ ] `php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Do not wait for the confirmation message. Just continue with this list :)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to `/www/login.clanx.ch`
+- [ ] **those are not correct anymore with SYMFONY 4**
 - [ ] Upload folders **app**, **src** and **web**. ('overwrite', 'Apply to current queue only')
-- [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
-- [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][c1a0cfd6]
-- [ ] **Make sure you are actually on db clanxch_helfer**
-- [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
-- [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
+- [ ] **IN THE FUTURE FOLLOWING STEPS ARE NOT NEEDED ANYMORE. REMOVE IT AS SOON AS ALL INSTALLATIONS ARE UPGRADED TO DB VERSION 18!**
+  - [ ] In Chrome, FF, Safari, IE, Netscape Navigator or whatever
+  - [ ] [Login at Hostpoint][74eab984], switch [to hosting "clanx"][05480e92] and visit [phpMyAdmin on hostpoint.ch][c1a0cfd6]
+  - [ ] **Make sure you are actually on db clanxch_helfer**
+  - [ ] Run the script `SELECT version FROM info;`. You will now see the current version of the database.
+  - [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
+- [ ] **INSTEAD WE DO THIS**
+  - [ ] In putty, call the following commands to upgrade your db
+  - [ ] `php ./www/login.clanx.ch/bin/console doctrine:migrations:migrate --env=prod`
 - [ ] Browse to [staging.login.clanx.ch][485f58b5] and check the version.
 - [ ] Execute some acceptance tests.
 
