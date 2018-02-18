@@ -108,7 +108,7 @@ Do not do this. I suspect this is the cause of the ssl problems.
 
 Some images for unconfusement (Staging)
 -------------------------------
-![Bild](./img/Staging%20Structure.png)
+![Bild](./img/stagingStructure.png)
 
   [c1a0cfd6]: https://admin.hostpoint.ch/customer/Database/Mysql/DbOverview?_action_pma&db_name=clanxch_helfer "Hostpoint PhpMyAdmin ProdDB"
   [485f58b5]: https://staging.login.clanx.ch/web/app.php/info/ "Staging Version Page"

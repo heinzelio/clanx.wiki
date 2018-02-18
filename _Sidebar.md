@@ -3,7 +3,7 @@
 * [Publishing a new version](https://github.com/chriglburri/clanx/wiki/publish)
 
 # Tec Doc
-* [Database](https://github.com/chriglburri/clanx/wiki/Database-model)
+* [Database](https://github.com/chriglburri/clanx/wiki/databaseModel)
 
 # Programming
 * [Naming convetions](https://github.com/chriglburri/clanx/wiki/naming)
