@@ -3,6 +3,8 @@
 
 # Checklists:
 * [Publishing a new version](https://github.com/chriglburri/clanx/wiki/publish)
+* [Installation](https://github.com/chriglburri/clanx/wiki/installation)
+
 
 # Tec Doc
 * [Database](https://github.com/chriglburri/clanx/wiki/databaseModel)
