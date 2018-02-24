@@ -1,9 +1,9 @@
-Checklist for publishing a new version of the ClanxHölferDB
+Checklist for deploying a new version of the ClanxHölferDB
 ===========================================================
 
 Commit it, push it & merge it
 -----------------------------
-
+- [ ] **Skip the following, if you only want to deploy the dev branch to the test page**
 - [ ] Commit all changes to the dev branch
 - [ ] Change file [/app/Resources/views/info/index.html.twig][16f2ce6c] and commit.
 - [ ] Push everything to branch dev. Pull feature branches if necessary.
@@ -13,8 +13,24 @@ Commit it, push it & merge it
 
 Test it
 -------
-- [ ] In PowerShell, cd to the folder clanx.publish `"cd ..\clanx.publish"`
-- [ ] `git pull` (make sure you are pulling the master branch)
+- [ ] In PowerShell, cd to the folder clanx.deploy `"cd ..\clanx.publish"`
+- [ ] In shell, cd to the parent folder `"cd .."` and delete the folder "clanx.deploy"
+    - [ ] `Remove-Item -Force clanx.deploy`
+- [ ] clone from git, us a `tag` (v1.x.z) or the `dev` branch, if you only want to test.
+    - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy`
+- [ ] resolve the php dependencies
+    - [ ] `composer install --no-dev --optimize-autoloader`
+    - [ ] ***wait...***
+- [ ] resolve the js dependencies
+    - [ ] `yarn install`
+    - [ ] ***wait...***
+- [ ] pack the assets
+    - [ ] `.\node_modules\.bin\webpack`
+- [ ] Update the .env file
+    - [ ] TODO: describe how
+    - [ ] set `APP_ENV=prod` ???
+    - [ ] set `connection strings`
+    - [ ] for testing, you need to add `delivery_address: clanx@mailinator.com` for the swiftmail confifiguration. HOW???
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to `/www/helfertest.clanx.ch`
 - [ ] Upload folders **app**, **src** and **web**. ('overwrite', 'Apply to current queue only')

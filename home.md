@@ -2,7 +2,7 @@
 
 
 # Checklists:
-* [Publishing a new version](https://github.com/chriglburri/clanx/wiki/publish)
+* [Deploying a new version](https://github.com/chriglburri/clanx/wiki/deploy)
 * [Installation](https://github.com/chriglburri/clanx/wiki/installation)
 
 
