@@ -13,19 +13,22 @@ Commit it, push it & merge it
 
 Test it
 -------
-- [ ] In shell, cd to the parent folder `"cd .."` and delete the folder "clanx.deploy"
-    - [ ] `Remove-Item -Force clanx.deploy`
-- [ ] clone from git, us a `tag` (v1.x.z) or the `dev` branch, if you only want to test.
-    - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
-    - [ ] `git clone --depth 1 -b dev https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
-- [ ] resolve the php dependencies
-    - [ ] `composer install --no-dev --optimize-autoloader`
-    - [ ] ***wait...***
-- [ ] resolve the js dependencies
-    - [ ] `yarn install --production`
-    - [ ] ***wait...***
-- [ ] pack the assets
-    - [ ] `.\node_modules\.bin\webpack`
+- [ ] Run the script `./deploy/dev_deploy.ps1 -target C:\Users\chrig\Documents\dev`. It does all the following stuff:
+    - [ ] In shell, cd to the parent folder `"cd .."` and delete the folder "clanx.deploy"
+        - [ ] `Remove-Item -Force clanx.deploy`
+    - [ ] clone from git, us a `tag` (v1.x.z) or the `dev` branch, if you only want to test.
+        - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
+        - [ ] `git clone --depth 1 -b dev https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
+    - [ ] resolve the php dependencies
+        - [ ] `composer install --no-dev --optimize-autoloader`
+    - [ ] resolve the js dependencies
+        - [ ] `yarn install --production`
+    - [ ] pack the assets
+        - [ ] Adjust the `publicpath` in webpack.config.js
+        - [ ] `.\node_modules\.bin\webpack --mode production`
+    - [ ] remove all the files that are not used for prod. But keep composer.json
+
+
 - [ ] Update the .env file
     - [ ] TODO: describe how
     - [ ] set `APP_ENV=prod` ???
