@@ -2,7 +2,7 @@
 # Checklists:
 * [Deploying a new version](https://github.com/chriglburri/clanx/wiki/deploy)
 * [Installation](https://github.com/chriglburri/clanx/wiki/installation)
-* [Setup Dev Env] (https://github.com/chriglburri/clanx/wiki/setupDevEnv)
+* [Setup Dev Env](https://github.com/chriglburri/clanx/wiki/setupDevEnv)
 
 # Tec Doc
 * [Database](https://github.com/chriglburri/clanx/wiki/databaseModel)
