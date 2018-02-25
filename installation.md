@@ -11,6 +11,7 @@ $ git clone https://github.com/chriglburri/clanx.git clanx.git && cd clanx.git
 * [ ] call composer update (this is going to take a while since the whole framework will be downloaded
 
 **TODO: is it "install" or "update"?**
+***I think it is "install" since "update" changes version numbers!***
 
 ```
 $ composer Install

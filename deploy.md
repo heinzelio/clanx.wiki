@@ -13,16 +13,16 @@ Commit it, push it & merge it
 
 Test it
 -------
-- [ ] In PowerShell, cd to the folder clanx.deploy `"cd ..\clanx.publish"`
 - [ ] In shell, cd to the parent folder `"cd .."` and delete the folder "clanx.deploy"
     - [ ] `Remove-Item -Force clanx.deploy`
 - [ ] clone from git, us a `tag` (v1.x.z) or the `dev` branch, if you only want to test.
-    - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy`
+    - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
+    - [ ] `git clone --depth 1 -b dev https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
 - [ ] resolve the php dependencies
     - [ ] `composer install --no-dev --optimize-autoloader`
     - [ ] ***wait...***
 - [ ] resolve the js dependencies
-    - [ ] `yarn install`
+    - [ ] `yarn install --production`
     - [ ] ***wait...***
 - [ ] pack the assets
     - [ ] `.\node_modules\.bin\webpack`
