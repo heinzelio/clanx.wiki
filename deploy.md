@@ -59,7 +59,7 @@ Test it
 
 - [ ] In putty, connect to clanx.ch
 - [ ] Copy this line, paste it with a right mouse click and execute.
-- [ ] `php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
+- [ ] `/usr/local/php71/bin/php ./www/helfertest.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Wait for the following message: `Cache for the "prod" environment (debug=false) was successfully cleared.`
 - [ ] Browse to [helfertest.clanx.ch][be544b1e] and check the version.
 - [ ] Execute all acceptance tests.
@@ -100,7 +100,7 @@ I suspect this is the cause of the ssl problems.
 
 - [ ] In putty, connect to clanx.ch
 - [ ] Copy this line, paste it with a right mouse click and execute.
-- [ ] `php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
+- [ ] `/usr/local/php71/bin/php ./www/login.clanx.ch/bin/console cache:clear --env=prod`
 - [ ] Do not wait for the confirmation message. Just continue with this list :)
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to `/www/login.clanx.ch`
@@ -114,7 +114,7 @@ I suspect this is the cause of the ssl problems.
   - [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
 - [ ] **INSTEAD WE DO THIS**
   - [ ] In putty, call the following commands to upgrade your db
-  - [ ] `php ./www/login.clanx.ch/bin/console doctrine:migrations:migrate --env=prod`
+  - [ ] `/usr/local/php71/bin/php ./www/login.clanx.ch/bin/console doctrine:migrations:migrate --env=prod`
 - [ ] Browse to [staging.login.clanx.ch][485f58b5] and check the version.
 - [ ] Execute some acceptance tests.
 
