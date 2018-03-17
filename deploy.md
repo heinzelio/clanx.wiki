@@ -146,7 +146,7 @@ Some images for unconfusement (Staging)
   [be544b1e]: https://helfertest.clanx.ch/web/app.php/info/ "Helfertest Info"
   [37a7ecc5]: https://github.com/chriglburri/clanx/releases/new "Draft New Release"
   [4c8ee791]: https://github.com/chriglburri/clanx/compare/master...dev?expand=1 "Create Pull Request"
-  [16f2ce6c]: https://github.com/chriglburri/clanx/blob/dev/app/Resources/views/info/index.html.twig "Info View"
+  [16f2ce6c]: https://github.com/chriglburri/clanx/blob/dev/templates/info/index.html.twig "Info View"
   [7167c739]: https://github.com/chriglburri/clanx/releases/new "Create New Release"
   [1cc1fc67]: https://github.com/chriglburri/clanx/tree/dev/sql "sql scripts on Github"
   [7df83d8a]: https://helfertest.clanx.ch/web/app.php/user/ "Users table on helfertest"
