@@ -4,4 +4,4 @@ You find the model in the folder /model of this wiki. The model file can be used
 # Diagrams
 Here is a model of how events, departments and commitments are used:
 
-![Bild](../wiki/img/commitmentModel.png)
+![Bild](./img/commitmentModel.png)
