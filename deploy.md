@@ -143,7 +143,7 @@ Some images for unconfusement (Staging)
   [05480e92]: https://admin.hostpoint.ch/customer/Domains/Overview?_action_change_hosting&uid=166549 "Hosting Clanx"
   [23d10e3d]: https://admin.hostpoint.ch/customer/Database/Mysql/DbOverview?_action_pma&db_name=clanxch_helfertest "PhpMyAdmin On Hostpoint"
   [5c03fed4]: https://github.com/chriglburri/clanx/tree/dev/sql "SQL Folder"
-  [be544b1e]: https://helfertest.clanx.ch/web/app.php/info/ "Helfertest Info"
+  [be544b1e]: https://helfertest.clanx.ch/public/info/ "Helfertest Info"
   [37a7ecc5]: https://github.com/chriglburri/clanx/releases/new "Draft New Release"
   [4c8ee791]: https://github.com/chriglburri/clanx/compare/master...dev?expand=1 "Create Pull Request"
   [16f2ce6c]: https://github.com/chriglburri/clanx/blob/dev/app/Resources/views/info/index.html.twig "Info View"
