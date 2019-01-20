@@ -37,3 +37,7 @@ Setup XDebug
     - [ ] restart apache. show [phpinfo][http://localhost/phpinfo/]
     - [ ] find "xdebug" section
     - [ ] copy "IDE Key", paste it into settings of chrome extension.
+
+Setup local env
+-----------
+Copy the file ".env.local" and rename it to ".env", then adjust the variables in it.
