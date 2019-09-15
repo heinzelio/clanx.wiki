@@ -57,7 +57,7 @@ php .\bin\console doctrine:database:create
 php .\bin\console doctrine:migrations:migrate
 ```
 
-* [ ] Create an super admin 46mmailer_user
+* [ ] Create the first super admin user
 
 ```
 php .\bin\console fos:user:create admin --super-admin
@@ -67,6 +67,7 @@ Give it a mail address and a password.
 
 You might want to test it with a mailinator.com address.
 
+TODO: Is is not needed anymore for Sym4
 * [ ] clear the cache for the dev environment
 
 ```
