@@ -20,9 +20,9 @@ Test it
         - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
         - [ ] `git clone --depth 1 -b dev https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
     - [ ] resolve the php dependencies
-        - [ ] `composer install --no-dev --optimize-autoloader`
+        - [ ] `composer install --no-dev --optimize-autoloader` (this will take 2 or 3 minutes)
     - [ ] resolve the js dependencies
-        - [ ] `yarn install --production`
+        - [ ] `yarn install --production` (this will take another 2 or 3 minutes)
     - [ ] pack the assets
         - [ ] Adjust the `publicpath` in webpack.config.js
         - [ ] `.\node_modules\.bin\webpack --mode production`
