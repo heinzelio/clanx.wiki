@@ -15,7 +15,7 @@ Test it
 -------
 - [ ] Run the script `./deploy/dev_deploy.ps1 -target C:\Users\chrig\Documents\dev`. It does all the following stuff:
     - [ ] In shell, cd to the parent folder `"cd .."` and delete the folder "clanx.deploy"
-        - [ ] `Remove-Item -Force clanx.deploy`
+        - [ ] `Remove-Item -Force clanx.deploy` (it will fail if the path does not exist.)
     - [ ] clone from git, us a `tag` (v1.x.z) or the `dev` branch, if you only want to test.
         - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
         - [ ] `git clone --depth 1 -b dev https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
