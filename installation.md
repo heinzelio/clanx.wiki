@@ -8,7 +8,7 @@
 $ git clone https://github.com/chriglburri/clanx.git clanx.git && cd clanx.git
 ```
 
-* [ ] call composer update (this is going to take a while since the whole framework will be downloaded
+* [ ] call composer install (this is going to take a while since the whole framework will be downloaded
 
 **TODO: is it "install" or "update"?**
 ***I think it is "install" since "update" changes version numbers!***
@@ -63,7 +63,7 @@ php .\bin\console doctrine:database:create
 php .\bin\console doctrine:migrations:migrate
 ```
 
-* [ ] Create an super admin 46mmailer_user
+* [ ] Create the first super admin user
 
 ```
 php .\bin\console fos:user:create admin --super-admin
@@ -73,6 +73,7 @@ Give it a mail address and a password.
 
 You might want to test it with a mailinator.com address.
 
+TODO: Is is not needed anymore for Sym4
 * [ ] clear the cache for the dev environment
 
 ```
