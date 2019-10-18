@@ -50,6 +50,12 @@ $ Enter password: ********
 mysql> SHOW VARIABLES LIKE 'port';
 ```
 
+You can check your actual swift mailer configuration on the console:
+
+```
+$ php bin/console debug:config swiftmailer
+```
+
 * [ ] Install the database:
 
 ```

@@ -1,7 +1,7 @@
 Checklist for deploying a new version of the ClanxHölferDB
 ===========================================================
 
-Commit it, push it & merge it
+Step 0: Commit it, push it & merge it (Only for deployment. Skip for testing.)
 -----------------------------
 - [ ] **Skip the following, if you only want to deploy the dev branch to the test page**
 - [ ] Commit all changes to the dev branch
@@ -11,29 +11,81 @@ Commit it, push it & merge it
 - [ ] Go over the commit comments and put all to the description that you want to mention in the release notes.
 - [ ] Hit "Merge", then hit "Confirm".
 
-Test it
+Step 1.A: Test it locally
 -------
-- [ ] Run the script `./deploy/dev_deploy.ps1 -target C:\Users\chrig\Documents\dev`. It does all the following stuff:
-    - [ ] In shell, cd to the parent folder `"cd .."` and delete the folder "clanx.deploy"
-        - [ ] `Remove-Item -Force clanx.deploy`
-    - [ ] clone from git, us a `tag` (v1.x.z) or the `dev` branch, if you only want to test.
-        - [ ] `git clone --depth 1 -b v1.x.z https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
-        - [ ] `git clone --depth 1 -b dev https://github.com/chriglburri/clanx clanx.deploy; cd .\clanx.deploy`
-    - [ ] resolve the php dependencies
-        - [ ] `composer install --no-dev --optimize-autoloader`
-    - [ ] resolve the js dependencies
-        - [ ] `yarn install --production`
-    - [ ] pack the assets
-        - [ ] Adjust the `publicpath` in webpack.config.js
-        - [ ] `.\node_modules\.bin\webpack --mode production`
-    - [ ] remove all the files that are not used for prod. But keep composer.json
+- [ ] (Adjust your text editor in the file "{clanxRoot}/deploy/config.ps1")
+- [ ] You can run the scripts with parameter -verbose for debugging
+- [ ] In powershell cd to the rood directory of the clanx project.
+- [ ] Run the script `./deploy/01cleanAndLoad.ps1`
+  - [ ] It deletes the existing deploy folders
+  - [ ] Set parameter "env" to "dev" (it will checkout branch "dev" from github)
+
+Step 1:B Test it on stage server (For deployment only)
+-------
+- [ ] (Adjust your text editor in the file "{clanxRoot}/deploy/config.ps1")
+- [ ] In powershell cd to the rood directory of the clanx project.
+- [ ] Run the script `./deploy/01cleanAndLoad.ps1`
+  - [ ] It deletes the existing deploy folders
+  - [ ] Set parameter "env" to "prod" (it will checkout the latest version tag from the "master" branch of github.)
+
+After Step 2 you have the source code in the folder "clanx.deploy"
+
+Step 2: Build the software
+--------------------------
+- [ ] In powershell cd to the rood directory of the clanx project.
+- [ ] Run the script `./deploy/02build.ps1`
+  - [ ] First, the script opens an sql file, where you have to enter the db name. Check the environment where you deploy the app. (prod, stage, local)
+  - [ ] Change the file, save it, close the editor.
+  - [ ] Next, the script opens the .env file. If it does not exist yet, it must be created.
+  - [ ] Fill it with the connection string and mail server configuration. Use the following template:
+
+```
+          ↓↓↓↓↓
+APP_ENV={prod|dev}
+          ↑↑↑↑↑
+APP_SECRET=0123456789abcdef0123456789abcdef
+
+###> doctrine/doctrine-bundle ###
+                            ↓↓↓↓↓
+DATABASE_URL=mysql://username:password@dbServerUrl:3306/dbName?charset=utf8mb4
+                            ↑↑↑↑↑
+###< doctrine/doctrine-bundle ###
+
+###> symfony/swiftmailer-bundle ###
+MAILER_TRANSPORT=smtp
+                        ↓↓↓↓↓
+MAILER_HOST=asmtp.mail.{MY_MAIL_HOST}.{tld}
+MAILER_USER={name}@{domain}.{tld}
+MAILER_PASSWORD={top secret}
+                 ↑↑↑↑↑
+MAILER_PORT=465
+MAILER_ENCRYPTION=ssl
+###< symfony/swiftmailer-bundle ###
+```
+  - [ ] Afterwards, composer installs all php packages, and yarn installs all js packages. This takes a while.
+
+Step 3: Build the software
+--------------------------
+- [ ] In powershell cd to the rood directory of the clanx project.
+- [ ] Run the script `./deploy/03webpack.ps1`
+  - [ ] The script asks you to update "publicpath" in the webpack config file. this path is relative, starting in hour webservers htdocs folder.
+  - [ ] Then, it builds all the assets needed by the application.
+
+Step 4: Cleanup
+--------------------
+- [ ] In powershell cd to the rood directory of the clanx project.
+- [ ] Run the script `./deploy/04finishAndCleanup.ps1`
+  - [ ] The script cleans up all leftover files from the bundling process
+  - [ ] If there are errors, you might need to clean up the files manually
 
 
-- [ ] Update the .env file
-    - [ ] TODO: describe how
+Random thoughts
+-------------------
     - [ ] set `APP_ENV=prod` ???
-    - [ ] set `connection strings`
     - [ ] for testing, you need to add `delivery_address: clanx@mailinator.com` for the swiftmail confifiguration. HOW???
+
+Step 5: deployment to prod/stage
+---------------------
 - [ ] In FileZilla, open folder **clanx.publish** and connect to clanx.ch
 - [ ] On server side navigate to `/www/helfertest.clanx.ch`
 - [ ] Upload folders **app**, **src** and **web**. ('overwrite', 'Apply to current queue only')
