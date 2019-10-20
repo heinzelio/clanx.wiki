@@ -1,6 +1,8 @@
 Checklist for deploying a new version of the ClanxHölferDB
 ===========================================================
 
+[look at the mind bending mind map](https://mm.tt/1350680073?t=aV4XxqcipW)
+
 Step 0: git - Commit it, push it & merge it (Only for deployment. Skip for testing.)
 -----------------------------
 - [ ] **Skip the following, if you only want to deploy the dev branch to the test page**
