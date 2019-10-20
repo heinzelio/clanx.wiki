@@ -1,7 +1,7 @@
 Checklist for deploying a new version of the ClanxHölferDB
 ===========================================================
 
-Step 0: Commit it, push it & merge it (Only for deployment. Skip for testing.)
+Step 0: git - Commit it, push it & merge it (Only for deployment. Skip for testing.)
 -----------------------------
 - [ ] **Skip the following, if you only want to deploy the dev branch to the test page**
 - [ ] Commit all changes to the dev branch
@@ -46,9 +46,9 @@ APP_ENV={prod|dev}
 APP_SECRET=0123456789abcdef0123456789abcdef
 
 ###> doctrine/doctrine-bundle ###
-                            ↓↓↓↓↓
+                     ↓↓↓↓↓    ↓↓↓↓↓                     ↓↓↓↓↓
 DATABASE_URL=mysql://username:password@dbServerUrl:3306/dbName?charset=utf8mb4
-                            ↑↑↑↑↑
+                     ↑↑↑↑↑    ↑↑↑↑↑                     ↑↑↑↑↑
 ###< doctrine/doctrine-bundle ###
 
 ###> symfony/swiftmailer-bundle ###
@@ -138,7 +138,11 @@ Bugfixes:
 Stage it
 --------
 - [ ] **CONTINUE WITH PROPER DESCRIPTION**
-- [ ] In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders **app**, **src** and **web**.
+- [ ] Make a Backup: In FileZilla, download content from `/www/login.clanx.ch` to the local folder `login.clanx.ch - Backup` **BE SURE TO NOT ACCIDENTALLY DO AN UPLOAD AND OVERWRITE THE WEBPAGE** Just download the folders **app**, **src** and **web**.
+- [ ] If there are php package updates (check the composer.json) You need to upgrade the vendor folder
+- [ ] 
+
+
 
 ````
 Do not do this.
@@ -149,6 +153,8 @@ I suspect this is the cause of the ssl problems.
 - [ ] Wait
 - [ ]
 ````
+
+- [ ] Trouble shooting: if you have any errors, make sure the "var" folder has "WRITE" privileges.
 
 - [ ] In putty, connect to clanx.ch
 - [ ] Copy this line, paste it with a right mouse click and execute.
@@ -166,6 +172,7 @@ I suspect this is the cause of the ssl problems.
   - [ ] Run all necessary scripts from the [folder .\sql][5c03fed4]. (This has to be done manually. Automatic db update is still science fiction. (Any volunteers?))
 - [ ] **INSTEAD WE DO THIS**
   - [ ] In putty, call the following commands to upgrade your db
+  - [ ] `/usr/local/php71/bin/php ./www/login.clanx.ch/bin/console doctrine:migrations:status`
   - [ ] `/usr/local/php71/bin/php ./www/login.clanx.ch/bin/console doctrine:migrations:migrate --env=prod`
 - [ ] Browse to [staging.login.clanx.ch][485f58b5] and check the version.
 - [ ] Execute some acceptance tests.
